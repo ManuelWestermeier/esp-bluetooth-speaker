@@ -61,6 +61,7 @@ void setup()
   Serial.begin(115200);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   pinMode(LED_BUILDIN, OUTPUT);
+  analogWrite(LED_BUILDIN, min((uint8_t)(volume * 255 * 0.5), (uint8_t)255));
 
   Serial.println("ESP32 A2DP -> RAW DAC with FX");
 
@@ -102,7 +103,7 @@ void loop()
         volume = 0.0f;
       Serial.printf("Volume DOWN (hold): %.1f\n", volume);
       lastStep = now;
-      digitalWrite(LED_BUILDIN, min((uint8_t)(volume * 255), (uint8_t)255));
+      analogWrite(LED_BUILDIN, min((uint8_t)(volume * 255 * 0.5), (uint8_t)255));
     }
   }
 
@@ -118,7 +119,7 @@ void loop()
       if (volume > 15.0f)
         volume = 15.0f;
       Serial.printf("Volume UP (click): %.1f\n", volume);
-      digitalWrite(LED_BUILDIN, min((uint8_t)(volume * 255), (uint8_t)255));
+      analogWrite(LED_BUILDIN, min((uint8_t)(volume * 255 * 0.5), (uint8_t)255));
     }
 
     // Reset state
